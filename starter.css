@@ -1,0 +1,355 @@
+/*
+ * editorial-design-md — starter.css
+ * Brand-neutral, WCAG-verified editorial design tokens and base primitives.
+ * Replace the [BRAND] accent and font stack values to match your own identity.
+ */
+
+:root,
+[data-theme="light"] {
+  /* [BRAND] Accent & typography (Editorial Cobalt sample) */
+  --font-display: var(--font-display-loaded, 'Segoe UI', system-ui, -apple-system, sans-serif);
+  --font-sans: var(--font-sans-loaded, 'Segoe UI', system-ui, -apple-system, sans-serif);
+  --accent-brand: #1D4ED8;
+  --accent-main: #17160F;
+  --accent-fill: #17160F;
+  --accent-fill-hover: #33312A;
+  --on-accent: #FFFFFF;
+  --accent-soft: #17160F;
+  --accent-soft-ink: #FFFFFF;
+  --link: #1D4ED8;
+  --ok-fill: #17160F;
+  --ok-ink: #FFFFFF;
+
+  /* [CORE] Surfaces & text (warm paper) */
+  --bg-canvas: #F3F2EE;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EBEAE4;
+  --ink-primary: #17160F;
+  --ink-secondary: #3B3930;
+  --ink-muted: #5C594F;
+
+  /* [CORE] Borders */
+  --border-subtle: #E3E1D9;
+  --border-strong: #CFCCC1;
+
+  /* [CORE] Cards, elevation & glass */
+  --card-face: #FFFFFF;
+  --card-face-hover: #FFFFFF;
+  --card-edge: rgba(23, 22, 15, 0.06);
+  --card-edge-hover: rgba(23, 22, 15, 0.18);
+  --row-hover: rgba(23, 22, 15, 0.05);
+  --card-depth: 0 14px 30px -22px rgba(23, 22, 15, 0.14);
+  --card-depth-hover: 0 22px 42px -22px rgba(23, 22, 15, 0.22);
+  --shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lift: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.10), 0 24px 48px -18px rgba(15, 23, 42, 0.14);
+  --glass: rgba(255, 255, 255, 0.72);
+
+  /* [CORE] Status tokens (--danger-fill always pairs with #FFFFFF: 6.29:1) */
+  --danger-fill: #BE123C;
+  --rose-main: #BE123C;
+  --state-published: #17160F;
+  --state-scheduled: #1D4ED8;
+  --state-review: #B45309;
+  --state-changes: #BE123C;
+  --state-draft: #8A877C;
+
+  /* [CORE] Radii, type & motion curves */
+  --radius-card: 18px;
+  --radius-media: 14px;
+  --radius-pill: 999px;
+  --reader-font-size: 1.0625rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  /* [BRAND] Dark accent (Editorial Cobalt sample) */
+  --accent-brand: #60A5FA;
+  --accent-main: #F4F3EE;
+  --accent-fill: #60A5FA;
+  --accent-fill-hover: #93C5FD;
+  --on-accent: #0B1120;
+  --accent-soft: #60A5FA;
+  --accent-soft-ink: #0B1120;
+  --link: #60A5FA;
+  --ok-fill: #60A5FA;
+  --ok-ink: #0B1120;
+
+  /* [CORE] Surfaces & text (warm charcoal) */
+  --bg-canvas: #0F0F0D;
+  --bg-card: #191916;
+  --bg-subtle: #24231F;
+  --ink-primary: #F4F3EE;
+  --ink-secondary: #CBC9C0;
+  --ink-muted: #9C998E;
+
+  /* [CORE] Borders */
+  --border-subtle: #2C2B26;
+  --border-strong: #403E37;
+
+  /* [CORE] Cards, elevation & glass */
+  --card-face: #171714;
+  --card-face-hover: #20201C;
+  --card-edge: rgba(255, 255, 255, 0.045);
+  --card-edge-hover: rgba(255, 255, 255, 0.14);
+  --row-hover: rgba(255, 255, 255, 0.065);
+  --card-depth: 0 18px 34px -24px rgba(0, 0, 0, 0.65);
+  --card-depth-hover: 0 24px 44px -22px rgba(0, 0, 0, 0.85);
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --glass: rgba(23, 23, 20, 0.88);
+
+  /* [CORE] Status tokens */
+  --rose-main: #FB7185;
+  --state-published: #60A5FA;
+  --state-scheduled: #93C5FD;
+  --state-review: #FCD34D;
+  --state-changes: #FB7185;
+  --state-draft: #9C998E;
+}
+
+/* Base reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  caret-color: var(--accent-main);
+  scrollbar-color: var(--border-strong) var(--bg-canvas);
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-secondary);
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a,
+[role="button"],
+label {
+  touch-action: manipulation;
+}
+
+/* Inner focus ring (always visible on inputs and filled surfaces) */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-main) 80%, transparent);
+  outline-offset: -2px;
+}
+
+:where(:focus-visible) {
+  border-radius: 8px;
+}
+
+:is(.btn-primary, .btn-danger, [aria-current="true"], [aria-pressed="true"]):focus-visible {
+  outline-color: currentColor;
+}
+
+/* Theme switch guard (suppresses cross-element flicker) */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Core primitives */
+.card {
+  background: var(--card-face);
+  border: 1px solid var(--card-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-depth);
+  transition:
+    transform 180ms var(--glide),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--card-face-hover);
+    border-color: var(--card-edge-hover);
+    box-shadow: var(--card-depth-hover);
+  }
+}
+
+.glass-bar {
+  background-color: var(--glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-primary);
+  font: 600 0.8125rem/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: transform 90ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.965);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .btn-primary:not(:disabled):hover {
+    background: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
+  }
+}
+
+.btn-danger {
+  border-color: var(--danger-fill);
+  background: var(--danger-fill);
+  color: #FFFFFF;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font: 600 0.6875rem/1.2 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Touch devices */
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="url"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  input:not([type]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  .btn,
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .btn:not(:disabled):active {
+    transform: scale(0.94);
+  }
+
+  .touch-pad {
+    position: relative;
+  }
+
+  .touch-pad::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  .glass-bar {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: var(--bg-card);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
